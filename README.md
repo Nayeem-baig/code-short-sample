@@ -1,52 +1,60 @@
 # code-short-sample
 
-One question, one short, rendered from code.
+A code-rendered explainer short: **"Why is the sea salty?"** — 63 seconds, vertical,
+a character called a raindrop, narrated, no timeline editor anywhere.
 
-Sample 001 — **why 0.1 + 0.2 isn't 0.3**. `sample.mp4` is the output: 1080x1920, 40 seconds, 30fps.
+**Watch it:** [`sample.mp4`](sample.mp4) · **The whole short is** [`index.html`](index.html)
 
-```
-index.html    the whole video: the words, the layout, the timing
-render.mjs    screenshots it frame by frame, hands the frames to ffmpeg
-sample.mp4    what came out
-```
+This is sample 002. Sample 001 (why 0.1 + 0.2 isn't 0.3) is [`001-floating-point.mp4`](001-floating-point.mp4).
 
 ## How it works
 
-`index.html` is a 1080x1920 stage with six scenes. It exposes `window.seek(t)`, which sets the state of every element for time `t` in seconds. The renderer calls `seek(t)`, screenshots, and moves on.
+Four pieces, no framework, no build step, no editor:
 
-Every frame is a pure function of time, which buys three things:
+| File | What it is |
+| --- | --- |
+| `script.json` | The writing. Scenes, narration lines, on-screen captions, headlines, minimum scene lengths. **This is the part you edit.** |
+| `audio.mjs` | Free TTS (edge-tts) turns each narration line into an mp3, measures it with ffprobe, then re-times every scene to fit the voice and mixes one narration track. |
+| `index.html` | The video. One HTML file: SVG art, a character rig, and `window.seek(t)` — every frame is a pure function of time. |
+| `render.mjs` | Screenshots each frame in headless Chrome, then ffmpeg encodes the mp4 and muxes the narration. |
 
-- **No timeline to keep in sync.** Change a sentence, re-render, done. There is no keyframe graph drifting out of step with the DOM.
-- **Any frame on demand.** `--stills 15` gives you scene 3 without rendering 40 seconds of video to look at it.
-- **Layout bugs fail the build.** Before rendering, `render.mjs` seeks to five points in the video and checks every visible element against the 1080x1920 frame. Anything off-frame or overflowing is printed and the render exits non-zero.
-
-## Run it
-
-```bash
+```
 npm install
-node render.mjs                        # -> output/sample.mp4
-node render.mjs --stills 2.8,15,31     # PNG stills, one per scene
-node render.mjs --from 9 --to 18 --out output/scene-3.mp4
-node render.mjs --fps 60
+node audio.mjs        # narration + timings  (writes timings.js, narration.wav)
+node render.mjs       # frames + mp4         (writes output/sample.mp4)
 ```
 
-Needs Chrome (defaults to `/usr/bin/google-chrome`, override with `CHROME_PATH`) and `ffmpeg` on PATH. Rendering is about 50ms per frame, so a 40-second short takes under a minute.
+`node render.mjs --stills 4,12,30,47` renders single frames while you are designing a scene.
+`node render.mjs --from 0 --to 32 --frames-only` renders half the video, so a long render
+can be split across runs.
 
-## Make the next one
+## The character
 
-1. **One question with a real answer.** Not a topic — a question someone would type into a search box.
-2. **Six beats, about six seconds each:** the hook, the denial ("this is not a bug"), the mechanism, the mechanism landing, the payoff, the rule that follows.
-3. **Rewrite the six `<section class="scene">` blocks** and the matching block in `seek()`. `DURATION` is at the top of the script.
-4. **Check stills at each beat** before rendering the whole thing. Text that fits at 1080 wide still fails on a phone if it sits under the UI.
+One rig, reused in every scene: a teardrop body, two eyes that blink and look, brows that
+tilt, a mouth that changes shape, two arms that rotate from the shoulder. `charAt(cx, cy,
+scale, tilt)` places him, `face({mouth, brow, look, blink})` sets the expression, `arms(a)`
+raises or drops the arms. He is the through-line: the same drop falls, dissolves rock, rides
+a river, evaporates and comes back as rain.
 
-The writing is the load-bearing part. The renderer is a weekend. One question per video, real facts, and a look you own are also what separate the channels that survive YouTube's repetitive-content policy from the ones that get demonetised for it.
+## Two things that keep it honest
+
+**Layout is checked, not eyeballed.** Before rendering, `render.mjs` probes five points in
+the video and fails the build if any text sits off-frame or overflows its box. Elements
+marked `.deco` (rain, salt crystals, flowing water) are allowed to leave the frame on
+purpose.
+
+**The facts were checked before they went on screen.** Seawater averages 35 parts per
+thousand (NOAA); rivers carry roughly four billion tonnes of dissolved salts to the sea each
+year and about the same is removed as sediment, which is why salinity holds near 3.5% rather
+than climbing (NOAA); unpolluted rain sits near pH 5.6 because it picks up CO2 and forms
+carbonic acid (USGS).
 
 ## Known gaps
 
-- **No audio.** There is no soundtrack or voice track yet; audio is a separate pass.
-- **2D only.** HTML and CSS gets you kinetic type, diagrams and charts. It does not get you 3D.
-- **No auto-captions.** YouTube's auto-captions will read the on-screen text poorly; burn in captions if the format needs them.
-
-## Fonts
-
-Space Grotesk and JetBrains Mono, both SIL Open Font License 1.1, included as woff2 so the render looks the same on any machine.
+- No music. A bed would help a lot and is a licensing decision, not a technical one.
+- The narrator is `en-US-GuyNeural` at +8%. Swap `voice` in `script.json` and re-run
+  `node audio.mjs --force`.
+- Captions are line-level, not word-level. Word timing would need the TTS word boundaries
+  that edge-tts already returns.
+- The art is flat vector. It will not look like a 3D channel, and that is the trade for
+  rendering a whole short from one HTML file.

@@ -1,0 +1,118 @@
+{
+  "title": "Why is the sea salty?",
+  "voice": "en-US-GuyNeural",
+  "rate": "+8%",
+  "tail": 0.55,
+  "scenes": [
+    {
+      "id": "drop",
+      "min": 6.8,
+      "headline": "A drop of rain",
+      "stat": "0% salt",
+      "lines": [
+        {
+          "at": 0.45,
+          "text": "This is a raindrop. Right now, it's the freshest water on Earth. It's also about to make the sea salty."
+        }
+      ],
+      "caps": [
+        { "at": 0.55, "text": "the freshest water on Earth" },
+        { "at": 4.0, "text": "and about to make the sea salty" }
+      ]
+    },
+    {
+      "id": "rock",
+      "min": 8.2,
+      "headline": "Rain isn't pure",
+      "stat": "pH 5.6",
+      "lines": [
+        {
+          "at": 0.4,
+          "text": "Rain grabs carbon dioxide on the way down. That makes it slightly acidic. Acidic enough to eat into rock."
+        }
+      ],
+      "caps": [
+        { "at": 0.5, "text": "rain + CO2 = weak acid" },
+        { "at": 4.2, "text": "and acid dissolves rock" }
+      ]
+    },
+    {
+      "id": "river",
+      "min": 8.0,
+      "headline": "Every river carries it",
+      "stat": "",
+      "lines": [
+        {
+          "at": 0.4,
+          "text": "Every river on Earth carries that dissolved rock to the sea. Four billion tonnes of it. Every single year."
+        }
+      ],
+      "caps": [
+        { "at": 0.5, "text": "every river, every day" },
+        { "at": 4.0, "text": "4 billion tonnes a year" }
+      ]
+    },
+    {
+      "id": "sun",
+      "min": 8.0,
+      "headline": "Water leaves. Salt stays.",
+      "stat": "",
+      "lines": [
+        {
+          "at": 0.4,
+          "text": "But river water isn't salty. Because the moment water evaporates, everything it was carrying stays behind."
+        }
+      ],
+      "caps": [
+        { "at": 0.5, "text": "river water isn't salty" },
+        { "at": 4.2, "text": "water leaves. salt stays." }
+      ]
+    },
+    {
+      "id": "years",
+      "min": 8.2,
+      "headline": "So it piles up",
+      "stat": "",
+      "lines": [
+        {
+          "at": 0.4,
+          "text": "Water leaves. Salt stays. Run that loop for a few hundred million years, and the sea fills up."
+        }
+      ],
+      "caps": [
+        { "at": 0.5, "text": "repeat for 500 million years" },
+        { "at": 4.2, "text": "the sea fills up" }
+      ]
+    },
+    {
+      "id": "balance",
+      "min": 8.4,
+      "headline": "But it stopped there",
+      "stat": "",
+      "lines": [
+        {
+          "at": 0.4,
+          "text": "Salt does escape. Trapped in seafloor sediment, blown off in spray. Almost exactly as much as arrives."
+        }
+      ],
+      "caps": [
+        { "at": 0.5, "text": "salt does get out" },
+        { "at": 4.0, "text": "in = out, so 3.5% holds" }
+      ]
+    },
+    {
+      "id": "answer",
+      "min": 9.6,
+      "headline": "Rain is the part the sea let go of.",
+      "headlineStyle": "close",
+      "stat": "",
+      "lines": [
+        {
+          "at": 0.5,
+          "text": "So the sea isn't getting saltier. It's holding on to everything the rivers ever gave it. And the rain? The rain is the part the sea let go of."
+        }
+      ],
+      "caps": [{ "at": 6.4, "text": "why the sea is salty · code short 002" }]
+    }
+  ]
+}

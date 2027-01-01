@@ -33,6 +33,7 @@ const OUT = path.resolve(ROOT, arg('out', 'output/sample.mp4'));
 const FRAMES = path.resolve(ROOT, arg('frames', 'output/.frames'));
 const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
 const stills = arg('stills', '');
+const has = (n) => argv.includes(`--${n}`);
 
 const browser = await puppeteer.launch({
   executablePath: CHROME,
@@ -57,7 +58,11 @@ await page.goto('file://' + path.join(ROOT, 'index.html'), { waitUntil: 'load' }
 await page.evaluate(() => window.ready);
 const duration = await page.evaluate(() => window.DURATION);
 
-/** Fail loudly if any element spills outside the frame or overflows its box. */
+/**
+ * Fail loudly if any element spills outside the frame or overflows its box.
+ * Elements marked .deco (rain, crystals, flowing water) are free to fly off the
+ * edge on purpose, and scenes that are not on screen are skipped.
+ */
 async function layoutCheck() {
   const bad = await page.evaluate((d) => {
     const out = [];
@@ -68,6 +73,10 @@ async function layoutCheck() {
       for (const el of document.querySelectorAll('#stage *')) {
         const cs = getComputedStyle(el);
         if (cs.opacity === '0' || cs.display === 'none') continue;
+        // free-floating art is allowed to leave the frame; text and layout are not
+        if (el.closest('.deco')) continue;
+        const scene = el.closest('.scene');
+        if (scene && !scene.classList.contains('on')) continue;
         const r = el.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) continue;
         if (r.left < -1 || r.right > W + 1 || r.top < -1 || r.bottom > H + 1) {
@@ -107,7 +116,7 @@ const from = Number(arg('from', 0));
 const to = Number(arg('to', duration));
 const total = Math.max(1, Math.round((to - from) * FPS));
 
-fs.rmSync(FRAMES, { recursive: true, force: true });
+if (!has('keep')) fs.rmSync(FRAMES, { recursive: true, force: true });
 fs.mkdirSync(FRAMES, { recursive: true });
 
 const started = Date.now();
@@ -115,7 +124,7 @@ for (let i = 0; i < total; i++) {
   const t = from + i / FPS;
   await page.evaluate((tt) => window.seek(tt), t);
   await page.screenshot({
-    path: path.join(FRAMES, `${String(i).padStart(5, '0')}.jpg`),
+    path: path.join(FRAMES, `${String(Math.round(t * FPS)).padStart(5, '0')}.jpg`),
     type: 'jpeg',
     quality: 94,
     optimizeForSpeed: true,
@@ -126,6 +135,11 @@ for (let i = 0; i < total; i++) {
   }
 }
 await browser.close();
+
+if (has('frames-only')) {
+  console.log(`frames ${from}s..${to}s written to ${FRAMES}`);
+  process.exit(process.exitCode || 0);
+}
 
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const ff = spawnSync('ffmpeg', [
