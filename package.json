@@ -1,0 +1,14 @@
+{
+  "name": "code-shorts-sample",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Code-rendered explainer shorts: HTML/CSS animation rendered to mp4 on a deterministic timeline.",
+  "scripts": {
+    "render": "node render.mjs",
+    "stills": "node render.mjs --stills 2.8,15,25,31"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}

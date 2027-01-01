@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>0.1 + 0.2 — explainer short</title>
+<style>
+  @font-face{font-family:'Display';src:url('./font-space-grotesk-700.woff2') format('woff2');font-weight:700;font-display:block}
+  @font-face{font-family:'Display';src:url('./font-space-grotesk-500.woff2') format('woff2');font-weight:500;font-display:block}
+  @font-face{font-family:'Mono';src:url('./font-jetbrains-mono-400.woff2') format('woff2');font-weight:400;font-display:block}
+  @font-face{font-family:'Mono';src:url('./font-jetbrains-mono-700.woff2') format('woff2');font-weight:700;font-display:block}
+
+  :root{
+    --bg:#0B0E13;
+    --ink:#F2F0EA;
+    --dim:#7E8797;
+    --accent:#FF5A36;
+    --accent2:#57C7FF;
+    --line:rgba(242,240,234,0.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+  body{font-family:'Display',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+  #stage{
+    position:relative;width:1080px;height:1920px;overflow:hidden;
+    background:
+      radial-gradient(900px 700px at 78% 12%, rgba(87,199,255,0.07), transparent 70%),
+      radial-gradient(800px 600px at 12% 88%, rgba(255,90,54,0.07), transparent 70%),
+      var(--bg);
+    color:var(--ink);
+  }
+  /* faint vertical rules for a printed-page feel */
+  .rules{position:absolute;inset:0;pointer-events:none}
+  .rules i{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.55}
+  .rules i:nth-child(1){left:84px}
+  .rules i:nth-child(2){left:996px}
+
+  .scene{position:absolute;inset:0;padding:0 84px;display:flex;flex-direction:column;justify-content:center;opacity:0}
+  .scene.on{opacity:1}
+
+  .mono{font-family:'Mono',monospace;font-variant-ligatures:none}
+  .accent{color:var(--accent)}
+  .cyan{color:var(--accent2)}
+  .dim{color:var(--dim)}
+
+  h1{font-size:82px;line-height:1.06;letter-spacing:-.02em;font-weight:700}
+  h2{font-size:34px;line-height:1.35;font-weight:500;letter-spacing:-.005em}
+
+  /* ---------- HUD ---------- */
+  #hud{position:absolute;left:84px;right:84px;top:96px;display:flex;justify-content:space-between;
+       font-family:'Mono',monospace;font-size:24px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+  #hud .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:12px;vertical-align:middle}
+  #bar{position:absolute;left:84px;right:84px;bottom:120px;height:3px;background:rgba(242,240,234,.10)}
+  #bar i{display:block;height:100%;width:0;background:var(--accent)}
+
+  /* ---------- S1 ---------- */
+  #s1 .expr{display:flex;align-items:baseline;gap:26px;font-family:'Mono',monospace;font-weight:700;font-size:104px;letter-spacing:-.01em}
+  #s1 .res{font-family:'Mono',monospace;font-weight:700;font-size:66px;letter-spacing:-.02em;margin-top:34px;position:relative;white-space:nowrap}
+  #s1 .res .hi{position:absolute;left:-14px;right:-14px;top:20px;bottom:20px;background:rgba(255,90,54,.11);transform-origin:left}
+  #s1 .res .txt{position:relative}
+  #s1 .note{font-family:'Mono',monospace;font-size:28px;color:var(--dim);margin-top:44px;letter-spacing:.06em}
+
+  /* ---------- S2 ---------- */
+  #s2 h1{font-size:96px}
+  #s2 .sub{font-family:'Mono',monospace;font-size:30px;color:var(--dim);margin-top:30px;letter-spacing:.02em}
+  #s2 .chips{display:flex;gap:14px;margin-top:52px;width:100%}
+  #s2 .chip{display:flex;justify-content:space-between;align-items:baseline;width:100%;
+            font-family:'Mono',monospace;font-size:26px;padding:14px 22px;border:1px solid var(--line);color:var(--ink)}
+  #s2 .chip b{color:var(--accent);font-weight:400}
+
+  /* ---------- S3 ---------- */
+  #s3 .kicker{font-family:'Mono',monospace;font-size:26px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin-bottom:26px}
+  #s3 .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:52px}
+  #s3 .cell{border:1px solid var(--line);padding:16px 8px 12px;text-align:center}
+  #s3 .cell .pv{font-family:'Mono',monospace;font-size:22px;color:var(--dim)}
+  #s3 .cell .bit{font-family:'Mono',monospace;font-weight:700;font-size:56px;margin-top:8px}
+  #s3 .cell.one{border-color:rgba(255,90,54,.55);background:rgba(255,90,54,.07)}
+  #s3 .cell.one .bit{color:var(--accent)}
+  #s3 .eq{font-family:'Mono',monospace;font-size:36px;margin-top:54px;white-space:nowrap}
+  #s3 .eq .rep{color:var(--accent)}
+  #s3 .an{font-family:'Mono',monospace;font-size:27px;color:var(--dim);margin-top:28px}
+  #s3 .bracket{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:18px;
+               font-family:'Mono',monospace;font-size:23px;color:var(--dim)}
+  #s3 .bracket .ln{height:1px;flex:0 0 120px;background:rgba(255,90,54,.55)}
+  #s3 .eq .rep{margin-left:.2em}
+
+  /* ---------- S4 ---------- */
+  #s4 h1{font-size:70px}
+  #s4 .sub{font-family:'Mono',monospace;font-size:27px;color:var(--dim);margin-top:22px}
+  #s4 .strip{display:flex;gap:3px;margin-top:56px;position:relative;height:74px;align-items:stretch}
+  #s4 .bit{flex:1;border:1px solid rgba(242,240,234,.14);display:flex;align-items:center;justify-content:center;
+           font-family:'Mono',monospace;font-size:13px;color:transparent}
+  #s4 .bit.one{background:rgba(255,90,54,.85);border-color:rgba(255,90,54,.9)}
+  #s4 .cut{position:absolute;top:-34px;bottom:-34px;width:3px;background:var(--accent2);left:100%;margin-left:6px}
+  #s4 .cutlabel{position:absolute;top:calc(100% + 14px);left:100%;margin-left:0;transform:translateX(-100%);
+                font-family:'Mono',monospace;font-size:22px;color:var(--accent2);white-space:nowrap}
+  #s4 .tail{margin-top:40px;font-family:'Mono',monospace;font-size:26px;color:var(--dim);display:flex;align-items:center;gap:16px}
+  #s4 .tail .x{position:relative}
+  #s4 .tail .x s{text-decoration-color:var(--accent);text-decoration-thickness:2px}
+  #s4 .val{font-family:'Mono',monospace;font-size:34px;margin-top:52px;white-space:nowrap}
+  #s4 .note{font-family:'Mono',monospace;font-size:26px;color:var(--dim);margin-top:26px}
+
+  /* ---------- S5 ---------- */
+  #s5 .rows{display:flex;flex-direction:column;gap:22px;margin-top:12px}
+  #s5 .row{display:grid;grid-template-columns:150px 1fr;align-items:baseline;gap:18px;
+           font-family:'Mono',monospace;font-size:31px;white-space:nowrap}
+  #s5 .row .lab{color:var(--dim);font-size:26px;letter-spacing:.06em}
+  #s5 .row.last .lab{color:var(--accent)}
+  #s5 .row.last .val{color:var(--accent)}
+  #s5 .hr{height:1px;background:var(--line);margin:12px 0}
+  #s5 .note{font-family:'Mono',monospace;font-size:27px;color:var(--dim);margin-top:44px;line-height:1.5}
+
+  /* ---------- S6 ---------- */
+  #s6 h1{font-size:74px}
+  #s6 h1 .eq{font-family:'Mono',monospace;font-weight:400;letter-spacing:-.04em;color:var(--accent)}
+  #s6 .cards{display:flex;flex-direction:column;gap:18px;margin-top:56px}
+  #s6 .card{border:1px solid var(--line);padding:26px 28px}
+  #s6 .card .t{font-size:32px;font-weight:500;letter-spacing:-.01em}
+  #s6 .card .c{font-family:'Mono',monospace;font-size:28px;color:var(--accent2);margin-top:14px}
+  #s6 .end{position:absolute;left:84px;right:84px;top:960px;text-align:left}
+  #s6 .end .big{font-size:44px;font-weight:500;line-height:1.25;letter-spacing:-.01em}
+  #s6 .end .small{font-family:'Mono',monospace;font-size:24px;color:var(--dim);margin-top:22px;letter-spacing:.14em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="rules"><i></i><i></i></div>
+
+  <div id="hud">
+    <span><span class="dot"></span>Explainer 001</span>
+    <span id="hud-t">00:00</span>
+  </div>
+
+  <!-- S1 : the hook -->
+  <section class="scene" id="s1">
+    <div class="expr">
+      <span id="s1-a">0.1</span><span id="s1-plus">+</span><span id="s1-b">0.2</span><span id="s1-eq">=</span>
+    </div>
+    <div class="res" id="s1-res"><span class="hi" id="s1-hi"></span><span class="txt">0.30000000000000004</span></div>
+    <div class="note" id="s1-note">one line. any console. go try it.</div>
+  </section>
+
+  <!-- S2 : not a bug -->
+  <section class="scene" id="s2">
+    <h1 id="s2-a">This is <span class="accent">not</span> a bug.</h1>
+    <div class="sub" id="s2-b">It is IEEE 754 double precision, in every language that uses it.</div>
+    <div class="chips">
+      <div class="chip" id="s2-c1">javascript <b>→ 0.30000000000000004</b></div>
+    </div>
+    <div class="chips" style="margin-top:14px">
+      <div class="chip" id="s2-c2">python <b>→ 0.30000000000000004</b></div>
+    </div>
+    <div class="chips" style="margin-top:14px">
+      <div class="chip" id="s2-c3">java <b>→ 0.30000000000000004</b></div>
+    </div>
+  </section>
+
+  <!-- S3 : binary cannot hold 1/10 -->
+  <section class="scene" id="s3">
+    <div class="kicker" id="s3-k">why</div>
+    <h1 id="s3-title">Binary can’t<br/>hold one tenth.</h1>
+    <div class="grid" id="s3-grid">
+      <div class="cell" data-i="0"><div class="pv">1/2</div><div class="bit">0</div></div>
+      <div class="cell" data-i="1"><div class="pv">1/4</div><div class="bit">0</div></div>
+      <div class="cell" data-i="2"><div class="pv">1/8</div><div class="bit">0</div></div>
+      <div class="cell" data-i="3"><div class="pv">1/16</div><div class="bit">1</div></div>
+      <div class="cell" data-i="4"><div class="pv">1/32</div><div class="bit">1</div></div>
+      <div class="cell" data-i="5"><div class="pv">1/64</div><div class="bit">0</div></div>
+      <div class="cell" data-i="6"><div class="pv">1/128</div><div class="bit">0</div></div>
+      <div class="cell" data-i="7"><div class="pv">1/256</div><div class="bit">1</div></div>
+    </div>
+    <div class="bracket" id="s3-br"><span>1001 … the same four bits, forever</span><span class="ln"></span></div>
+    <div class="eq" id="s3-eq">0.1 = 0.000<span class="rep">1001 1001 1001 …</span></div>
+    <div class="an" id="s3-an">Same reason 1/3 = 0.333… never ends in decimal.</div>
+  </section>
+
+  <!-- S4 : 52 bits and a cut -->
+  <section class="scene" id="s4">
+    <h1 id="s4-title">A double keeps<br/>52 fraction bits.</h1>
+    <div class="sub" id="s4-sub">Then it stops. The rest of the pattern is thrown away.</div>
+    <div class="strip" id="s4-strip"></div>
+    <div class="tail" id="s4-tail"><span class="x"><s>1001 1001 1001 1001 …</s></span><span>discarded</span></div>
+    <div class="val" id="s4-val">0.1 → 0.100000000000000005551…</div>
+    <div class="note" id="s4-note">The stored value is slightly bigger than one tenth.</div>
+  </section>
+
+  <!-- S5 : the addition -->
+  <section class="scene" id="s5">
+    <div class="kicker" style="font-family:'Mono',monospace;font-size:26px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin-bottom:34px" id="s5-k">now add them</div>
+    <div class="rows">
+      <div class="row" id="s5-r1"><span class="lab">0.1</span><span class="val">0.100000000000000005551…</span></div>
+      <div class="row" id="s5-r2"><span class="lab">0.2</span><span class="val">0.200000000000000011102…</span></div>
+      <div class="hr" id="s5-hr"></div>
+      <div class="row" id="s5-r3"><span class="lab">sum</span><span class="val">0.300000000000000044408…</span></div>
+      <div class="row last" id="s5-r4"><span class="lab">0.3</span><span class="val">0.299999999999999988897…</span></div>
+    </div>
+    <div class="note" id="s5-note">The sum lands one step above the double nearest to 0.3.<br/>0.3 itself is a step below.</div>
+  </section>
+
+  <!-- S6 : payoff -->
+  <section class="scene" id="s6">
+    <h1 id="s6-a">So never compare<br/>floats with <span class="eq">==</span></h1>
+    <div class="cards">
+      <div class="card" id="s6-c1">
+        <div class="t">Compare with a tolerance</div>
+        <div class="c">Math.abs(a - b) &lt; 1e-9</div>
+      </div>
+      <div class="card" id="s6-c2">
+        <div class="t">Store money as integers</div>
+        <div class="c">1999 cents, not 19.99</div>
+      </div>
+    </div>
+    <div class="end" id="s6-end">
+      <div class="big">It isn’t wrong.<br/>It’s decimal meeting binary.</div>
+      <div class="small">explainer 001 · one question, one short</div>
+    </div>
+  </section>
+
+  <div id="bar"><i></i></div>
+</div>
+
+<script>
+/* ------------------------------------------------------------------
+   Deterministic timeline.
+   Every frame is a pure function of t (seconds), so the renderer can
+   screenshot any frame in any order, in parallel, or resume a render.
+   ------------------------------------------------------------------ */
+const DURATION = 40.0;
+
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeIn = (x) => x * x * x;
+const smooth = (x) => x * x * (3 - 2 * x);
+const lerp = (a, b, x) => a + (b - a) * x;
+
+/** fade + rise + optional scale. x = 0 hidden, 1 fully in. */
+function reveal(el, x, opts = {}) {
+  const { y = 26, s = 0.985, blur = 0 } = opts;
+  const e = easeOut(clamp(x));
+  el.style.opacity = e;
+  el.style.transform = `translateY(${(1 - e) * y}px) scale(${lerp(s, 1, e)})`;
+  el.style.filter = blur ? `blur(${(1 - e) * blur}px)` : 'none';
+}
+
+function hard(el, visible) {
+  el.style.opacity = visible ? 1 : 0;
+}
+
+/* ---- build the 52-bit strip once ---- */
+(function buildStrip() {
+  const strip = $('s4-strip');
+  const bits = '0001100110011001100110011001100110011001100110011001'; // 52 bits
+  for (let i = 0; i < bits.length; i++) {
+    const d = document.createElement('div');
+    d.className = 'bit' + (bits[i] === '1' ? ' one' : '');
+    d.dataset.i = String(i);
+    strip.appendChild(d);
+  }
+  const cut = document.createElement('div');
+  cut.className = 'cut';
+  cut.id = 's4-cut';
+  const lab = document.createElement('div');
+  lab.className = 'cutlabel';
+  lab.id = 's4-cutlabel';
+  lab.textContent = 'bit 52 · full';
+  strip.appendChild(cut);
+  strip.appendChild(lab);
+})();
+
+function seek(t) {
+  const s1 = t < 4.6, s2 = t >= 4.6 && t < 9.4, s3 = t >= 9.4 && t < 18.6,
+        s4 = t >= 18.6 && t < 26.4, s5 = t >= 26.4 && t < 33.6, s6 = t >= 33.6;
+
+  $('s1').classList.toggle('on', s1);
+  $('s2').classList.toggle('on', s2);
+  $('s3').classList.toggle('on', s3);
+  $('s4').classList.toggle('on', s4);
+  $('s5').classList.toggle('on', s5);
+  $('s6').classList.toggle('on', s6);
+
+  /* ---------- S1: 0.1 + 0.2 ---------- */
+  if (s1) {
+    reveal($('s1-a'), p(t, 0.15, 0.75), { y: 40 });
+    reveal($('s1-plus'), p(t, 0.45, 1.0), { y: 40 });
+    reveal($('s1-b'), p(t, 0.7, 1.25), { y: 40 });
+    reveal($('s1-eq'), p(t, 1.35, 1.8), { y: 40 });
+    const r = p(t, 1.9, 2.5);
+    reveal($('s1-res'), r, { y: 34, s: 0.94, blur: 6 });
+    $('s1-hi').style.transform = `scaleX(${easeOut(p(t, 2.5, 3.1))})`;
+    reveal($('s1-note'), p(t, 3.0, 3.7), { y: 16 });
+  }
+
+  /* ---------- S2: not a bug ---------- */
+  if (s2) {
+    reveal($('s2-a'), p(t, 4.75, 5.4), { y: 40 });
+    reveal($('s2-b'), p(t, 5.35, 6.0), { y: 22 });
+    reveal($('s2-c1'), p(t, 6.1, 6.6), { y: 18 });
+    reveal($('s2-c2'), p(t, 6.45, 6.95), { y: 18 });
+    reveal($('s2-c3'), p(t, 6.8, 7.3), { y: 18 });
+  }
+
+  /* ---------- S3: binary ---------- */
+  if (s3) {
+    reveal($('s3-k'), p(t, 9.6, 10.1), { y: 14 });
+    reveal($('s3-title'), p(t, 9.8, 10.6), { y: 34 });
+    const cells = document.querySelectorAll('#s3-grid .cell');
+    cells.forEach((c, i) => {
+      const start = 11.0 + i * 0.16;
+      const x = p(t, start, start + 0.42);
+      c.style.opacity = easeOut(x);
+      c.style.transform = `translateY(${(1 - easeOut(x)) * 26}px)`;
+    });
+    reveal($('s3-br'), p(t, 12.6, 13.2), { y: 10 });
+    reveal($('s3-eq'), p(t, 13.2, 13.9), { y: 22 });
+    reveal($('s3-an'), p(t, 14.4, 15.1), { y: 16 });
+  }
+
+  /* ---------- S4: 52 bits ---------- */
+  if (s4) {
+    reveal($('s4-title'), p(t, 18.8, 19.5), { y: 34 });
+    reveal($('s4-sub'), p(t, 19.3, 19.9), { y: 18 });
+    const bits = document.querySelectorAll('#s4-strip .bit');
+    const fill = 20.2 + 0; // cells fill over 2.4s
+    bits.forEach((b, i) => {
+      const start = fill + (i / bits.length) * 2.2;
+      const x = p(t, start, start + 0.12);
+      b.style.opacity = lerp(0.22, 1, easeOut(x));
+      b.style.transform = `scaleY(${lerp(0.55, 1, easeOut(x))})`;
+    });
+    reveal($('s4-cut'), p(t, 22.7, 23.1), { y: 0, s: 1 });
+    $('s4-cutlabel').style.opacity = easeOut(p(t, 22.9, 23.4));
+    reveal($('s4-tail'), p(t, 23.4, 24.0), { y: 14 });
+    reveal($('s4-val'), p(t, 24.0, 24.7), { y: 20 });
+    reveal($('s4-note'), p(t, 24.8, 25.4), { y: 14 });
+  }
+
+  /* ---------- S5: the sum ---------- */
+  if (s5) {
+    reveal($('s5-k'), p(t, 26.6, 27.1), { y: 12 });
+    reveal($('s5-r1'), p(t, 26.9, 27.4), { y: 20 });
+    reveal($('s5-r2'), p(t, 27.3, 27.8), { y: 20 });
+    reveal($('s5-hr'), p(t, 27.9, 28.3), { y: 0 });
+    reveal($('s5-r3'), p(t, 28.2, 28.7), { y: 20 });
+    reveal($('s5-r4'), p(t, 29.0, 29.6), { y: 20 });
+    reveal($('s5-note'), p(t, 30.0, 30.7), { y: 16 });
+  }
+
+  /* ---------- S6: payoff ---------- */
+  if (s6) {
+    reveal($('s6-a'), p(t, 33.8, 34.5), { y: 34 });
+    const cardsOut = 1 - easeIn(p(t, 36.2, 36.7));
+    reveal($('s6-c1'), p(t, 34.6, 35.2) * cardsOut, { y: 22 });
+    reveal($('s6-c2'), p(t, 35.1, 35.7) * cardsOut, { y: 22 });
+    reveal($('s6-end'), p(t, 36.6, 37.4), { y: 26 });
+  }
+
+  /* ---------- HUD ---------- */
+  const mm = Math.floor(t / 60), ss = Math.floor(t % 60);
+  $('hud-t').textContent = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+  document.querySelector('#bar i').style.width = `${(t / DURATION) * 100}%`;
+}
+
+window.DURATION = DURATION;
+window.seek = seek;
+window.ready = document.fonts.ready.then(() => { seek(0); return true; });
+</script>
+</body>
+</html>
