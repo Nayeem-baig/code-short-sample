@@ -1,0 +1,20 @@
+{
+  "name": "3d-explainer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable 3D explainer starter: Remotion + three.js + whisper.cpp word-timed captions.",
+  "scripts": {
+    "narration": "node tools/narrate.mjs && node tools/timings.mjs",
+    "studio": "remotion studio src/index.js",
+    "render": "remotion render src/index.js Explainer out/explainer.mp4",
+    "still": "remotion still src/index.js Explainer out/still.png"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.553",
+    "@remotion/install-whisper-cpp": "^4.0.553",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.553",
+    "three": "0.180.0"
+  }
+}
