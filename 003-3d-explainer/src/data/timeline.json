@@ -1,0 +1,668 @@
+{
+  "title": "Why Ramadan moves 11 days earlier every year",
+  "fps": 30,
+  "duration": 39.16,
+  "voice": "en-US-AndrewNeural",
+  "lines": [
+    {
+      "id": "l1",
+      "beat": "space",
+      "text": "Ramadan starts about eleven days earlier every year.",
+      "stat": "11 days earlier",
+      "sub": "every year",
+      "start": 0,
+      "dur": 3.336
+    },
+    {
+      "id": "l2",
+      "beat": "orbit",
+      "text": "Not because anyone decides it. Because it runs on a different calendar.",
+      "stat": "",
+      "sub": "two calendars, one sky",
+      "start": 3.656,
+      "dur": 4.152
+    },
+    {
+      "id": "l3",
+      "beat": "phase",
+      "text": "A lunar month is the time from one new moon to the next. About twenty nine and a half days.",
+      "stat": "29.5 days",
+      "sub": "one lunar month",
+      "start": 8.128,
+      "dur": 5.448
+    },
+    {
+      "id": "l4",
+      "beat": "rings",
+      "text": "Twelve of those months make three hundred and fifty four days.",
+      "stat": "354 days",
+      "sub": "12 lunar months",
+      "start": 13.896,
+      "dur": 3.216
+    },
+    {
+      "id": "l5",
+      "beat": "year",
+      "text": "But one trip around the sun takes three hundred and sixty five.",
+      "stat": "365 days",
+      "sub": "one solar year",
+      "start": 17.432,
+      "dur": 3.648
+    },
+    {
+      "id": "l6",
+      "beat": "gap",
+      "text": "So every year, the lunar calendar falls eleven days behind.",
+      "stat": "11 days",
+      "sub": "the gap, every year",
+      "start": 21.4,
+      "dur": 3.864
+    },
+    {
+      "id": "l7",
+      "beat": "drift",
+      "text": "Which means each Ramadan arrives eleven days earlier on the calendar on your wall.",
+      "stat": "earlier",
+      "sub": "every single year",
+      "start": 25.584,
+      "dur": 4.32
+    },
+    {
+      "id": "l8",
+      "beat": "cycle",
+      "text": "Keep going, and after about thirty three years, it comes back to where it started.",
+      "stat": "33 years",
+      "sub": "back to the start",
+      "start": 30.224,
+      "dur": 4.584
+    },
+    {
+      "id": "l9",
+      "beat": "end",
+      "text": "Same moon. Different clock.",
+      "stat": "",
+      "sub": "",
+      "start": 35.128,
+      "dur": 2.232
+    }
+  ],
+  "beats": [
+    {
+      "id": "space",
+      "start": 0,
+      "end": 3.656
+    },
+    {
+      "id": "orbit",
+      "start": 3.656,
+      "end": 8.128
+    },
+    {
+      "id": "phase",
+      "start": 8.128,
+      "end": 13.896
+    },
+    {
+      "id": "rings",
+      "start": 13.896,
+      "end": 17.432
+    },
+    {
+      "id": "year",
+      "start": 17.432,
+      "end": 21.4
+    },
+    {
+      "id": "gap",
+      "start": 21.4,
+      "end": 25.584
+    },
+    {
+      "id": "drift",
+      "start": 25.584,
+      "end": 30.224
+    },
+    {
+      "id": "cycle",
+      "start": 30.224,
+      "end": 35.128
+    },
+    {
+      "id": "end",
+      "start": 35.128,
+      "end": 37.68
+    }
+  ],
+  "words": [
+    {
+      "text": "Ramadan",
+      "start": 0.1,
+      "end": 0.511
+    },
+    {
+      "text": "starts",
+      "start": 0.511,
+      "end": 0.922
+    },
+    {
+      "text": "about",
+      "start": 0.922,
+      "end": 1.333
+    },
+    {
+      "text": "eleven",
+      "start": 1.333,
+      "end": 1.744
+    },
+    {
+      "text": "days",
+      "start": 1.744,
+      "end": 2.154
+    },
+    {
+      "text": "earlier",
+      "start": 2.154,
+      "end": 2.565
+    },
+    {
+      "text": "every",
+      "start": 2.565,
+      "end": 2.976
+    },
+    {
+      "text": "year.",
+      "start": 2.976,
+      "end": 3.387
+    },
+    {
+      "text": "Not",
+      "start": 3.756,
+      "end": 4.143
+    },
+    {
+      "text": "because",
+      "start": 4.143,
+      "end": 4.531
+    },
+    {
+      "text": "anyone",
+      "start": 4.531,
+      "end": 4.918
+    },
+    {
+      "text": "decides",
+      "start": 4.918,
+      "end": 5.306
+    },
+    {
+      "text": "it.",
+      "start": 5.306,
+      "end": 5.693
+    },
+    {
+      "text": "Because",
+      "start": 5.643,
+      "end": 5.95
+    },
+    {
+      "text": "it",
+      "start": 5.95,
+      "end": 6.257
+    },
+    {
+      "text": "runs",
+      "start": 6.257,
+      "end": 6.564
+    },
+    {
+      "text": "on",
+      "start": 6.564,
+      "end": 6.872
+    },
+    {
+      "text": "a",
+      "start": 6.872,
+      "end": 7.179
+    },
+    {
+      "text": "different",
+      "start": 7.179,
+      "end": 7.486
+    },
+    {
+      "text": "calendar.",
+      "start": 7.486,
+      "end": 7.793
+    },
+    {
+      "text": "A",
+      "start": 8.228,
+      "end": 8.465
+    },
+    {
+      "text": "lunar",
+      "start": 8.465,
+      "end": 8.703
+    },
+    {
+      "text": "month",
+      "start": 8.703,
+      "end": 8.94
+    },
+    {
+      "text": "is",
+      "start": 8.94,
+      "end": 9.178
+    },
+    {
+      "text": "the",
+      "start": 9.178,
+      "end": 9.415
+    },
+    {
+      "text": "time",
+      "start": 9.415,
+      "end": 9.653
+    },
+    {
+      "text": "from",
+      "start": 9.653,
+      "end": 9.89
+    },
+    {
+      "text": "one",
+      "start": 9.89,
+      "end": 10.128
+    },
+    {
+      "text": "new",
+      "start": 10.128,
+      "end": 10.365
+    },
+    {
+      "text": "moon",
+      "start": 10.365,
+      "end": 10.603
+    },
+    {
+      "text": "to",
+      "start": 10.603,
+      "end": 10.84
+    },
+    {
+      "text": "the",
+      "start": 10.84,
+      "end": 11.078
+    },
+    {
+      "text": "next.",
+      "start": 11.078,
+      "end": 11.315
+    },
+    {
+      "text": "About",
+      "start": 11.265,
+      "end": 11.594
+    },
+    {
+      "text": "twenty",
+      "start": 11.594,
+      "end": 11.922
+    },
+    {
+      "text": "nine",
+      "start": 11.922,
+      "end": 12.251
+    },
+    {
+      "text": "and",
+      "start": 12.251,
+      "end": 12.579
+    },
+    {
+      "text": "a",
+      "start": 12.579,
+      "end": 12.908
+    },
+    {
+      "text": "half",
+      "start": 12.908,
+      "end": 13.236
+    },
+    {
+      "text": "days.",
+      "start": 13.236,
+      "end": 13.565
+    },
+    {
+      "text": "Twelve",
+      "start": 13.996,
+      "end": 14.282
+    },
+    {
+      "text": "of",
+      "start": 14.282,
+      "end": 14.569
+    },
+    {
+      "text": "those",
+      "start": 14.569,
+      "end": 14.855
+    },
+    {
+      "text": "months",
+      "start": 14.855,
+      "end": 15.141
+    },
+    {
+      "text": "make",
+      "start": 15.141,
+      "end": 15.428
+    },
+    {
+      "text": "three",
+      "start": 15.428,
+      "end": 15.714
+    },
+    {
+      "text": "hundred",
+      "start": 15.714,
+      "end": 16.001
+    },
+    {
+      "text": "and",
+      "start": 16.001,
+      "end": 16.287
+    },
+    {
+      "text": "fifty",
+      "start": 16.287,
+      "end": 16.573
+    },
+    {
+      "text": "four",
+      "start": 16.573,
+      "end": 16.86
+    },
+    {
+      "text": "days.",
+      "start": 16.86,
+      "end": 17.146
+    },
+    {
+      "text": "But",
+      "start": 17.532,
+      "end": 17.831
+    },
+    {
+      "text": "one",
+      "start": 17.831,
+      "end": 18.13
+    },
+    {
+      "text": "trip",
+      "start": 18.13,
+      "end": 18.429
+    },
+    {
+      "text": "around",
+      "start": 18.429,
+      "end": 18.728
+    },
+    {
+      "text": "the",
+      "start": 18.728,
+      "end": 19.027
+    },
+    {
+      "text": "sun",
+      "start": 19.027,
+      "end": 19.326
+    },
+    {
+      "text": "takes",
+      "start": 19.326,
+      "end": 19.624
+    },
+    {
+      "text": "three",
+      "start": 19.624,
+      "end": 19.923
+    },
+    {
+      "text": "hundred",
+      "start": 19.923,
+      "end": 20.222
+    },
+    {
+      "text": "and",
+      "start": 20.222,
+      "end": 20.521
+    },
+    {
+      "text": "sixty",
+      "start": 20.521,
+      "end": 20.82
+    },
+    {
+      "text": "five.",
+      "start": 20.82,
+      "end": 21.119
+    },
+    {
+      "text": "So",
+      "start": 21.5,
+      "end": 21.881
+    },
+    {
+      "text": "every",
+      "start": 21.881,
+      "end": 22.262
+    },
+    {
+      "text": "year,",
+      "start": 22.262,
+      "end": 22.644
+    },
+    {
+      "text": "the",
+      "start": 22.644,
+      "end": 23.025
+    },
+    {
+      "text": "lunar",
+      "start": 23.025,
+      "end": 23.406
+    },
+    {
+      "text": "calendar",
+      "start": 23.406,
+      "end": 23.787
+    },
+    {
+      "text": "falls",
+      "start": 23.787,
+      "end": 24.168
+    },
+    {
+      "text": "eleven",
+      "start": 24.168,
+      "end": 24.55
+    },
+    {
+      "text": "days",
+      "start": 24.55,
+      "end": 24.931
+    },
+    {
+      "text": "behind.",
+      "start": 24.931,
+      "end": 25.312
+    },
+    {
+      "text": "Which",
+      "start": 25.684,
+      "end": 25.988
+    },
+    {
+      "text": "means",
+      "start": 25.988,
+      "end": 26.291
+    },
+    {
+      "text": "each",
+      "start": 26.291,
+      "end": 26.595
+    },
+    {
+      "text": "Ramadan",
+      "start": 26.595,
+      "end": 26.898
+    },
+    {
+      "text": "arrives",
+      "start": 26.898,
+      "end": 27.202
+    },
+    {
+      "text": "eleven",
+      "start": 27.202,
+      "end": 27.505
+    },
+    {
+      "text": "days",
+      "start": 27.505,
+      "end": 27.809
+    },
+    {
+      "text": "earlier",
+      "start": 27.809,
+      "end": 28.113
+    },
+    {
+      "text": "on",
+      "start": 28.113,
+      "end": 28.416
+    },
+    {
+      "text": "the",
+      "start": 28.416,
+      "end": 28.72
+    },
+    {
+      "text": "calendar",
+      "start": 28.72,
+      "end": 29.023
+    },
+    {
+      "text": "on",
+      "start": 29.023,
+      "end": 29.327
+    },
+    {
+      "text": "your",
+      "start": 29.327,
+      "end": 29.63
+    },
+    {
+      "text": "wall.",
+      "start": 29.63,
+      "end": 29.934
+    },
+    {
+      "text": "Keep",
+      "start": 30.324,
+      "end": 30.625
+    },
+    {
+      "text": "going,",
+      "start": 30.625,
+      "end": 30.926
+    },
+    {
+      "text": "and",
+      "start": 30.926,
+      "end": 31.226
+    },
+    {
+      "text": "after",
+      "start": 31.226,
+      "end": 31.527
+    },
+    {
+      "text": "about",
+      "start": 31.527,
+      "end": 31.828
+    },
+    {
+      "text": "thirty",
+      "start": 31.828,
+      "end": 32.129
+    },
+    {
+      "text": "three",
+      "start": 32.129,
+      "end": 32.43
+    },
+    {
+      "text": "years,",
+      "start": 32.43,
+      "end": 32.73
+    },
+    {
+      "text": "it",
+      "start": 32.73,
+      "end": 33.031
+    },
+    {
+      "text": "comes",
+      "start": 33.031,
+      "end": 33.332
+    },
+    {
+      "text": "back",
+      "start": 33.332,
+      "end": 33.633
+    },
+    {
+      "text": "to",
+      "start": 33.633,
+      "end": 33.934
+    },
+    {
+      "text": "where",
+      "start": 33.934,
+      "end": 34.234
+    },
+    {
+      "text": "it",
+      "start": 34.234,
+      "end": 34.535
+    },
+    {
+      "text": "started.",
+      "start": 34.535,
+      "end": 34.836
+    },
+    {
+      "text": "Same",
+      "start": 35.228,
+      "end": 35.747
+    },
+    {
+      "text": "moon.",
+      "start": 35.747,
+      "end": 36.265
+    },
+    {
+      "text": "Different",
+      "start": 36.215,
+      "end": 36.784
+    },
+    {
+      "text": "clock.",
+      "start": 36.784,
+      "end": 37.353
+    }
+  ]
+}
